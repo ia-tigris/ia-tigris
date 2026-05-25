@@ -296,7 +296,7 @@ class SimManager:
             agent_marker.action = Marker.ADD
             agent_marker.mesh_use_embedded_materials = False
             agent_marker.mesh_resource = (
-                "package://ipp_simple_sim/meshes/vtol_to_scale.dae"
+                "https://raw.githubusercontent.com/castacks/ipp_simple_sim/master/meshes/vtol_to_scale.dae"
             )
             agent_marker.lifetime = rospy.Duration()
             agent_marker.pose.position = odom.pose.pose.position
