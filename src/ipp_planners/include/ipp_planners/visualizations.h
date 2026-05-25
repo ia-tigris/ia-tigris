@@ -1022,7 +1022,7 @@ visualization_msgs::Marker visualize_planner_boundary(geometry_msgs::Polygon bou
     m.scale.x = 0.2 * visualization_scale;
     m.color.a = 1.0;
     m.color.r = 0.0;
-    m.color.g = 0.0;
+    m.color.g = 0.5;
     m.color.b = 1.0;
     geometry_msgs::Pose new_pose;
 
