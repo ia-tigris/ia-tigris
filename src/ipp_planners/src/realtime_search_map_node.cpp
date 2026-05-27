@@ -317,7 +317,7 @@ void compute_bayes_update_no_image(std::vector<double> node_pose, std::vector<st
             // check if cell lies completely inside camera footprint
             if (search_map.check_cell_inside_convex_poly(i, j, projected_camera_bounds))
             {
-                ROS_INFO_THROTTLE(10, "A cell was registered to be within the footprint");
+                ROS_DEBUG_THROTTLE(10, "A cell was registered to be within the footprint");
                 int x = i * search_map.map_resolution + search_map.x_start;
                 int y = j * search_map.map_resolution + search_map.y_start;
                 // find distance from node pos to centroid of camera footprint
@@ -338,7 +338,7 @@ void compute_bayes_update_no_image(std::vector<double> node_pose, std::vector<st
                                                          + (sensor_params.tnr(range, search_map.sensor_model_id.at(i).at(j))) * (1 - search_map.copy_map.at(i).at(j)));
                 }
                 double belief_diff = search_map.copy_map.at(i).at(j) - prior;
-                ROS_INFO_STREAM_THROTTLE(10, "Belief before: " << prior << " Belief after: " << search_map.copy_map.at(i).at(j));
+                // ROS_INFO_STREAM_THROTTLE(10, "Belief before: " << prior << " Belief after: " << search_map.copy_map.at(i).at(j));
                 if (belief_diff > 0)
                     total_reward += belief_diff * search_map.Rs;
                 else
@@ -724,7 +724,7 @@ int main(int argc, char **argv)
                 }
             }
             else if (!use_cam_states_not_agent_state && received_new_agent_odom){
-                ROS_INFO_THROTTLE(10, "Updating search map from agent odom");
+                ROS_DEBUG_THROTTLE(10, "Updating search map from agent odom");
                 received_new_agent_odom = false;
                 double combined_pitch = pitch + search_map.sensor_params.pitch;
                 // std::cout << "Updating search map" << std::endl;

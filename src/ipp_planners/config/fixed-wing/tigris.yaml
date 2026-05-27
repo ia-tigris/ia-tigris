@@ -1,7 +1,7 @@
 # Tigris-specific config, to be included after planner.yaml
 
 # tree parameters. used if `use_ratio_distance_params: false`
-extend_dist: 500
+extend_dist: 1500
 extend_radius: 1500
 prune_radius: 400
 

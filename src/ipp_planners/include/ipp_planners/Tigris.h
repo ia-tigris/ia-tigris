@@ -19,14 +19,6 @@
 namespace og = ompl::geometric;
 namespace ob = ompl::base;
 
-#define NUM_DOF 4
-#define MIN_ALT 10
-#define ALT_STEP_SIZE 10
-
-
-#define OURS 0
-#define BENCHMARK_ONE 1
-
 namespace ipp
 {
     class Tigris : public Planner

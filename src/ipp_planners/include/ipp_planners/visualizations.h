@@ -506,6 +506,7 @@ visualization_msgs::Marker visualize_tree_dubins(const std::vector<NodeT *> &nod
             // new_color.g = std::sqrt(normalized_information) * 0.4 + 0.6;
             // new_color.r =  0.6;
             // new_color.b =  1 - new_color.g + 0.6;
+            new_color.a = 0.4;
             new_color.g = normalized_information * 0.5 + 0.5;
             new_color.r = 0.5;
             new_color.b = (1 - normalized_information) * 0.5 + 0.5;

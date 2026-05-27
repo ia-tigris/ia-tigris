@@ -474,12 +474,12 @@ namespace ipp
                     continue;
                 }
                 if (abs(node_near->cost.value() - node_feasible->parent->cost.value()) < .001 && abs(node_near->information - node_feasible->parent->information) < .001){
-                    ROS_INFO_STREAM("Near node and feasible parent have same cost and info");
-                    ROS_INFO_STREAM("Near cost: " << node_near->cost.value() << 
+                    ROS_DEBUG_STREAM("Near node and feasible parent have same cost and info");
+                    ROS_DEBUG_STREAM("Near cost: " << node_near->cost.value() << 
                                      " info: " << node_near->information <<
                                      " depth: " << node_near->depth <<
                                      " budget remaining: " << node_near->budget_remaining);
-                    ROS_INFO_STREAM("Feasible parent cost: " << node_feasible->parent->cost.value() <<
+                    ROS_DEBUG_STREAM("Feasible parent cost: " << node_feasible->parent->cost.value() <<
                                         " info: " << node_feasible->parent->information <<
                                         " depth: " << node_feasible->parent->depth <<
                                         " budget remaining: " << node_feasible->parent->budget_remaining);
