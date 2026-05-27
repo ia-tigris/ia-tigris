@@ -82,6 +82,16 @@ cd /home/moon/code/ia-tigris
 docker compose -f src/ipp_planners/docker-compose.yml up -d ros
 ```
 
+**Stop the container:**
+```bash
+docker compose -f src/ipp_planners/docker-compose.yml stop ros
+```
+
+**Shut down and remove the compose services:**
+```bash
+docker compose -f src/ipp_planners/docker-compose.yml down
+```
+
 **Build the workspace (first time only):**
 ```bash
 docker compose -f src/ipp_planners/docker-compose.yml exec ros bash
@@ -111,7 +121,7 @@ In Foxglove:
 2. Click `Open connection`.
 3. Choose `WebSocket`.
 4. Enter `ws://localhost:8765`.
-5. Start streaming and add panels as needed (for example, 3D and Raw Messages).
+5. Start streaming and load our layout file `foxglove_layout.json`.
 
 **Send a plan request (in another terminal):**
 ```bash
