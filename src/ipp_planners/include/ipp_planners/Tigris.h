@@ -32,8 +32,10 @@ namespace ipp
         std::random_device rd;
         std::mt19937 gen;
         std::discrete_distribution<> weighted_sampler;
-        std::discrete_distribution<> distribution_z;
+        std::vector<double> z_sample_offsets;
+        std::uniform_int_distribution<std::size_t> z_offset_distribution;
         std::uniform_real_distribution<> distribution_psi;
+        double sample_altitude();
 
         /* TREE INFORMATION */
         TreeNode *tree_root;           // where the drone starts

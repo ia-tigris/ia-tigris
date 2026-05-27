@@ -3,10 +3,57 @@
 #include <gtest/gtest.h>
 #include <CGAL/Exact_predicates_inexact_constructions_kernel.h>
 #include <CGAL/Polygon_2_algorithms.h>
+#include <cstdint>
 #include <iostream>
+#include <ros/package.h>
 
 typedef CGAL::Exact_predicates_inexact_constructions_kernel K;
 typedef K::Point_2 Point;
+
+namespace ipp
+{
+class TestableTigris : public Tigris
+{
+public:
+    using Tigris::Tigris;
+
+    double sample_altitude_for_test()
+    {
+        return sample_altitude();
+    }
+
+    void seed_generator_for_test(std::uint32_t seed)
+    {
+        gen.seed(seed);
+    }
+};
+}
+
+namespace
+{
+void configure_tigris_params(ros::NodeHandle &nh, ros::NodeHandle &pnh, const std::optional<std::vector<double>> &z_sample_offsets, double flight_height)
+{
+    std::string sensor_path = ros::package::getPath("planner_map_interfaces");
+    nh.setParam("/sensor/sensor_params_path", sensor_path + "/config/fixed-wing");
+
+    pnh.setParam("planner_status_topic", "planner_status");
+    pnh.setParam("max_kappa", 1.0);
+    pnh.setParam("flight_height", flight_height);
+    pnh.setParam("viewpoint_goal", 0.0);
+    pnh.setParam("visualization", false);
+    pnh.setParam("vis_while_planning", false);
+    pnh.setParam("final_path_discretization_distance", 5.0);
+    pnh.setParam("use_edge_reward", false);
+    pnh.setParam("extend_dist", 100.0);
+    pnh.setParam("extend_radius", 100.0);
+    pnh.setParam("prune_radius", 50.0);
+
+    if (z_sample_offsets.has_value())
+    {
+        pnh.setParam("z_sample_offsets", z_sample_offsets.value());
+    }
+}
+}
 
 void check_inside(Point pt, Point *pgn_begin, Point *pgn_end, K traits)
 {
@@ -675,3 +722,64 @@ TEST(TestSearchMap, checkSearchInformationGainHashmapNoEdge)
     double info_out_total_hashmap = info_out_hashmap;
 }
 
+TEST(TestTigris, FixedWingZSamplingUsesConfiguredBaseAltitude)
+{
+    ros::NodeHandle nh;
+    ros::NodeHandle pnh("/tigris_fixed_z_sampling_test");
+    configure_tigris_params(nh, pnh, std::vector<double>{0.0}, 50.0);
+
+    ipp::TestableTigris planner(nh, pnh);
+    planner.seed_generator_for_test(7);
+
+    for (int i = 0; i < 20; ++i)
+    {
+        EXPECT_DOUBLE_EQ(planner.sample_altitude_for_test(), 50.0);
+    }
+}
+
+TEST(TestTigris, QuadrotorZSamplingUsesConfiguredOffsets)
+{
+    ros::NodeHandle nh;
+    ros::NodeHandle pnh("/tigris_quad_z_sampling_test");
+    configure_tigris_params(nh, pnh, std::vector<double>{0.0, 30.0}, 30.0);
+
+    ipp::TestableTigris planner(nh, pnh);
+    planner.seed_generator_for_test(11);
+
+    bool saw_base_altitude = false;
+    bool saw_offset_altitude = false;
+    for (int i = 0; i < 64; ++i)
+    {
+        const double altitude = planner.sample_altitude_for_test();
+        EXPECT_TRUE(altitude == 30.0 || altitude == 60.0);
+        saw_base_altitude = saw_base_altitude || altitude == 30.0;
+        saw_offset_altitude = saw_offset_altitude || altitude == 60.0;
+    }
+
+    EXPECT_TRUE(saw_base_altitude);
+    EXPECT_TRUE(saw_offset_altitude);
+}
+
+TEST(TestTigris, MissingZSamplingConfigDefaultsToZeroOffset)
+{
+    ros::NodeHandle nh;
+    ros::NodeHandle pnh("/tigris_missing_z_sampling_test");
+    configure_tigris_params(nh, pnh, std::nullopt, 30.0);
+
+    ipp::TestableTigris planner(nh, pnh);
+    planner.seed_generator_for_test(5);
+
+    for (int i = 0; i < 20; ++i)
+    {
+        EXPECT_DOUBLE_EQ(planner.sample_altitude_for_test(), 30.0);
+    }
+}
+
+TEST(TestTigris, EmptyZSamplingConfigThrows)
+{
+    ros::NodeHandle nh;
+    ros::NodeHandle pnh("/tigris_empty_z_sampling_test");
+    configure_tigris_params(nh, pnh, std::vector<double>{}, 30.0);
+
+    EXPECT_THROW({ ipp::Tigris planner(nh, pnh); }, std::runtime_error);
+}

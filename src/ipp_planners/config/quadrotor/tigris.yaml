@@ -10,3 +10,6 @@ use_ratio_distance_params: false
 extend_dist_ratio: .6  
 extend_radius_ratio: .6
 prune_radius_ratio: .6
+
+# altitude offsets to sample relative to flight_height
+z_sample_offsets: [0.0, 30.0]
