@@ -1,9 +1,9 @@
 # camera parameters
 sensor_params_path: $(find planner_map_interfaces)/config/$(arg config)
 
-width: 10.0
-height: 10.0
-focal_length: 15.0
+width: 321.6
+height: 225.2
+focal_length: 337
 
 # width: 321.6
 # height: 225.2
