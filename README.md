@@ -128,7 +128,7 @@ In Foxglove:
 **Send a plan request (in another terminal):**
 ```bash
 docker compose -f src/ipp_planners/docker-compose.yml exec ros bash -c \
-  "source /workspace/devel/setup.bash && rosrun planner_map_interfaces pub_plan_request_from_yaml.py \$(rospack find planner_map_interfaces)/config/fixed-wing/plan_requests/benchmarks/search_scenario_1.yaml"
+  "source /workspace/devel/setup.bash && rosrun planner_map_interfaces pub_plan_request_from_yaml.py \$(rospack find planner_map_interfaces)/config/fixed-wing/plan_requests/plan_request_example.yaml"
 ```
 
 The workspace is mounted as a volume (`../../:/workspace`), so build artifacts (`build/`, `devel/`, `logs/`) appear on the host.
