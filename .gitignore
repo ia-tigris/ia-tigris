@@ -9,3 +9,5 @@ __pycache__/
 .vscode/
 
 *.code-workspace
+
+src/ipp_metrics/sim_mc_runs/

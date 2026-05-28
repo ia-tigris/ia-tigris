@@ -26,7 +26,7 @@ clear_tree_on_auto_replan: false
 use_edge_reward: true
 strict_stay_in_bounds: false # true
 observation_discretization_distance: 400.0  # distance between pink observation boxes
-final_path_discretization_distance: 40.0 # Distance between waypoints in the final path
+final_path_discretization_distance: 5.0 # Distance between waypoints in the final path
 use_plan_horizon: true #if we want to use a horizon for replanning instead of full remaining budget
 plan_horizon_length: 600 # length of horizon we want to plan for. Only used if use_horizon set to true
 

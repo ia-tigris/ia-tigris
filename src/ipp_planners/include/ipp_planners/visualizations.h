@@ -506,6 +506,7 @@ visualization_msgs::Marker visualize_tree_dubins(const std::vector<NodeT *> &nod
             // new_color.g = std::sqrt(normalized_information) * 0.4 + 0.6;
             // new_color.r =  0.6;
             // new_color.b =  1 - new_color.g + 0.6;
+            new_color.a = 0.4;
             new_color.g = normalized_information * 0.5 + 0.5;
             new_color.r = 0.5;
             new_color.b = (1 - normalized_information) * 0.5 + 0.5;
@@ -1022,7 +1023,7 @@ visualization_msgs::Marker visualize_planner_boundary(geometry_msgs::Polygon bou
     m.scale.x = 0.2 * visualization_scale;
     m.color.a = 1.0;
     m.color.r = 0.0;
-    m.color.g = 0.0;
+    m.color.g = 0.5;
     m.color.b = 1.0;
     geometry_msgs::Pose new_pose;
 

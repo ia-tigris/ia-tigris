@@ -1,0 +1,149 @@
+{
+  "configById": {
+    "3D!wnz8dk": {
+      "cameraState": {
+        "perspective": true,
+        "distance": 2613.8911191908714,
+        "phi": 49.23635799399747,
+        "thetaOffset": 33.03474952604387,
+        "targetOffset": [
+          1109.9953895420335,
+          776.1466125214718,
+          -4.189939392113916e-14
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovy": 45,
+        "near": 0.5,
+        "far": 5000
+      },
+      "followMode": "follow-pose",
+      "scene": {},
+      "transforms": {
+        "frame:uav1/camera": {
+          "visible": true
+        },
+        "frame:uav1/base_link": {
+          "visible": false
+        },
+        "frame:": {
+          "visible": false
+        }
+      },
+      "topics": {
+        "/simulator/markers/ocean_plane": {
+          "visible": false
+        },
+        "/simulator/markers/targets": {
+          "visible": true
+        },
+        "/uav1/global_path/arrows": {
+          "visible": false
+        },
+        "/uav1/global_path/final_path": {
+          "visible": true
+        },
+        "/uav1/global_path/final_path_observations": {
+          "visible": false
+        },
+        "/uav1/global_path/info_gain_text": {
+          "visible": false
+        },
+        "/uav1/global_path/nodes": {
+          "visible": true
+        },
+        "/uav1/global_path/planner_boundary": {
+          "visible": true
+        },
+        "/uav1/global_path/sampled_points": {
+          "visible": false
+        },
+        "/uav1/global_path/tree": {
+          "visible": true
+        },
+        "/uav1/global_path/waypoint_nums": {
+          "visible": false
+        },
+        "/uav1/global_path/waypoints": {
+          "visible": true
+        },
+        "/uav1/search_belief": {
+          "visible": true
+        },
+        "/simulator/markers/agent_mesh": {
+          "visible": true
+        },
+        "/simulator/markers/agent_trajectory": {
+          "visible": true
+        },
+        "/simulator/markers/camera_projection": {
+          "visible": false
+        },
+        "/simulator/markers/camera_projection_points": {
+          "visible": false
+        },
+        "/move_base_simple/goal": {
+          "visible": true
+        },
+        "/uav1/global_path/keep_out_zones": {
+          "visible": true
+        },
+        "/uav1/realtime_search/markers/agent_pose": {
+          "visible": true
+        }
+      },
+      "layers": {
+        "grid": {
+          "visible": false,
+          "drawBehind": false,
+          "label": "Grid",
+          "instanceId": "5b24afbf-6163-4692-8e85-6f00503fad9e",
+          "layerId": "foxglove.Grid",
+          "size": 10,
+          "divisions": 10,
+          "lineWidth": 1,
+          "color": "#248eff",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "publish": {
+        "type": "point",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "imageMode": {},
+      "synchronize": false
+    }
+  },
+  "globalVariables": {},
+  "userNodes": {},
+  "playbackConfig": {
+    "speed": 1
+  },
+  "drawerConfig": {
+    "tracks": []
+  },
+  "layout": "3D!wnz8dk"
+}

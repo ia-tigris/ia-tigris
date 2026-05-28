@@ -19,14 +19,6 @@
 namespace og = ompl::geometric;
 namespace ob = ompl::base;
 
-#define NUM_DOF 4
-#define MIN_ALT 10
-#define ALT_STEP_SIZE 10
-
-
-#define OURS 0
-#define BENCHMARK_ONE 1
-
 namespace ipp
 {
     class Tigris : public Planner
@@ -40,8 +32,10 @@ namespace ipp
         std::random_device rd;
         std::mt19937 gen;
         std::discrete_distribution<> weighted_sampler;
-        std::discrete_distribution<> distribution_z;
+        std::vector<double> z_sample_offsets;
+        std::uniform_int_distribution<std::size_t> z_offset_distribution;
         std::uniform_real_distribution<> distribution_psi;
+        double sample_altitude();
 
         /* TREE INFORMATION */
         TreeNode *tree_root;           // where the drone starts

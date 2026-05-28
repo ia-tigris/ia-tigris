@@ -7,10 +7,25 @@ namespace ipp
           extend_dist(ros_utils::get_param<double>(pnh, "extend_dist")),
           extend_radius(ros_utils::get_param<double>(pnh, "extend_radius")),
           prune_radius(ros_utils::get_param<double>(pnh, "prune_radius")),
-          distribution_psi(std::uniform_real_distribution<>(-PI, PI - 0.0001)), // OMPL wants [-pi, pi), not [0, 2pi]
-          gen(std::mt19937(rd()))
+          gen(std::mt19937(rd())),
+          z_sample_offsets([&pnh]() {
+              std::vector<double> offsets;
+              if (!pnh.getParam("z_sample_offsets", offsets))
+              {
+                  ROS_WARN_STREAM("z_sample_offsets parameter not set. Using default of [0.0]");
+                  offsets = {0.0};
+              }
+              return offsets;
+          }()),
+          z_offset_distribution(0, 0),
+          distribution_psi(std::uniform_real_distribution<>(-PI, PI - 0.0001)) // OMPL wants [-pi, pi), not [0, 2pi]
     {
         ROS_INFO("Initializing Tigris Planner");
+        if (this->z_sample_offsets.empty())
+        {
+            throw std::runtime_error("Tigris requires a non-empty z_sample_offsets parameter");
+        }
+        this->z_offset_distribution = std::uniform_int_distribution<std::size_t>(0, this->z_sample_offsets.size() - 1);
         this->nn_data_structure.setDistanceFunction([this](TreeNode *a, TreeNode *b)
                                                     {  this->XYZPsi_Space->enforceBounds(a->state);
                                                         this->XYZPsi_Space->enforceBounds(b->state);
@@ -302,6 +317,12 @@ namespace ipp
         }
     }
 
+    double Tigris::sample_altitude()
+    {
+        const std::size_t sampled_offset_idx = this->z_offset_distribution(this->gen);
+        return this->flight_height + this->z_sample_offsets.at(sampled_offset_idx);
+    }
+
     /**
      * @brief Use the InfoMap to directly sample a location from the map, and turn it into a node.
      *
@@ -319,7 +340,7 @@ namespace ipp
 
         ob::ScopedState<XYZPsiStateSpace> new_state(this->XYZPsi_Space);
         // Sample the altitude and angle
-        double altitude = Tigris::flight_height + 5 * distribution_z(gen);
+        double altitude = this->sample_altitude();
         double psi = this->distribution_psi(gen);
 
         // Solve for the x, y location at the altitude and angle
@@ -474,12 +495,12 @@ namespace ipp
                     continue;
                 }
                 if (abs(node_near->cost.value() - node_feasible->parent->cost.value()) < .001 && abs(node_near->information - node_feasible->parent->information) < .001){
-                    ROS_INFO_STREAM("Near node and feasible parent have same cost and info");
-                    ROS_INFO_STREAM("Near cost: " << node_near->cost.value() << 
+                    ROS_DEBUG_STREAM("Near node and feasible parent have same cost and info");
+                    ROS_DEBUG_STREAM("Near cost: " << node_near->cost.value() << 
                                      " info: " << node_near->information <<
                                      " depth: " << node_near->depth <<
                                      " budget remaining: " << node_near->budget_remaining);
-                    ROS_INFO_STREAM("Feasible parent cost: " << node_feasible->parent->cost.value() <<
+                    ROS_DEBUG_STREAM("Feasible parent cost: " << node_feasible->parent->cost.value() <<
                                         " info: " << node_feasible->parent->information <<
                                         " depth: " << node_feasible->parent->depth <<
                                         " budget remaining: " << node_feasible->parent->budget_remaining);

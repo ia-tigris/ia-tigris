@@ -193,7 +193,7 @@ void sensor_meas_callback(const ipp_simple_sim::Detections::ConstPtr& msg)
     // std::cout << "rxcam " << r_xcam << std::endl;
     if (!cam_pose_init)
     {
-        ROS_INFO_STREAM("waiting for cam pose");
+        ROS_DEBUG_STREAM("waiting for cam pose");
         return;
     }
     curr_observed_time = msg->header.stamp.toSec();

@@ -82,11 +82,23 @@ cd /home/moon/code/ia-tigris
 docker compose -f src/ipp_planners/docker-compose.yml up -d ros
 ```
 
+**Stop the container:**
+```bash
+docker compose -f src/ipp_planners/docker-compose.yml stop ros
+```
+
+**Shut down and remove the compose services:**
+```bash
+docker compose -f src/ipp_planners/docker-compose.yml down
+```
+
 **Build the workspace (first time only):**
 ```bash
 docker compose -f src/ipp_planners/docker-compose.yml exec ros bash
 # Inside container:
 cd /workspace
+rosdep update
+rosdep install --from-paths src --ignore-src -r -y
 catkin config --extend /opt/ros/noetic
 catkin build --no-status --summarize
 source devel/setup.bash
@@ -111,12 +123,12 @@ In Foxglove:
 2. Click `Open connection`.
 3. Choose `WebSocket`.
 4. Enter `ws://localhost:8765`.
-5. Start streaming and add panels as needed (for example, 3D and Raw Messages).
+5. Start streaming and load our layout file `foxglove_layout.json`.
 
 **Send a plan request (in another terminal):**
 ```bash
 docker compose -f src/ipp_planners/docker-compose.yml exec ros bash -c \
-  "source /workspace/devel/setup.bash && rosrun planner_map_interfaces pub_plan_request_from_yaml.py \$(rospack find planner_map_interfaces)/config/fixed-wing/plan_requests/benchmarks/search_scenario_1.yaml"
+  "source /workspace/devel/setup.bash && rosrun planner_map_interfaces pub_plan_request_from_yaml.py \$(rospack find planner_map_interfaces)/config/fixed-wing/plan_requests/plan_request_example.yaml"
 ```
 
 The workspace is mounted as a volume (`../../:/workspace`), so build artifacts (`build/`, `devel/`, `logs/`) appear on the host.
@@ -141,7 +153,7 @@ In a second terminal:
 ```bash
 source devel/setup.bash
 rosrun planner_map_interfaces pub_plan_request_from_yaml.py \
-  $(rospack find planner_map_interfaces)/config/fixed-wing/plan_requests/aug_workshop_demos/search-track_scenario.yaml
+  $(rospack find planner_map_interfaces)/config/fixed-wing/plan_requests/plan_request_example.yaml
 ```
 
 ### Docker (Foxglove)

@@ -1,7 +1,7 @@
 # Tigris-specific config, to be included after planner.yaml
 
 # tree parameters. used if `use_ratio_distance_params: false`
-extend_dist: 500
+extend_dist: 1500
 extend_radius: 1500
 prune_radius: 400
 
@@ -10,3 +10,6 @@ use_ratio_distance_params: false
 extend_dist_ratio: .6  
 extend_radius_ratio: .6
 prune_radius_ratio: .6
+
+# altitude offsets to sample relative to flight_height
+z_sample_offsets: [0.0]

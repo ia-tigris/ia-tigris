@@ -10,9 +10,19 @@
     <arg name="record" default="false"/>
     <arg name="sim" default="false"/>
 
-    <arg name="mc_config" default="mc_test_from_plan_request.yaml"/>
+    <arg name="mc_config" default="mc_test_random.yaml"/>
     <arg name="include_cpu_mem_monitor" default="false"/>
     <arg name="cpu_mem_csv_file" default="cpu_monitor.csv"/>
+
+    <arg name="foxglove" default="false"/>
+    <arg name="foxglove_port" default="8765"/>
+    <!-- Launch Foxglove bridge -->
+    <group if="$(arg foxglove)">
+        <include file="$(find foxglove_bridge)/launch/foxglove_bridge.launch">
+            <arg name="port" value="$(arg foxglove_port)"/>
+            <arg name="address" value="0.0.0.0"/>
+        </include>
+    </group>
 
     <!-- Enable debug log level  -->
     <arg name="loglevel" default="info"/>

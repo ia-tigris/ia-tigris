@@ -1,4 +1,4 @@
-loop_rate: 20
+loop_rate: 2
 observation_reset_gap: 5
 simple_sim_kalman_filtering: true
 

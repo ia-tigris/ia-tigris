@@ -116,15 +116,15 @@ std::vector<double> get_circumscribing_rectangle(std::vector<std::vector<double>
 double find_width_of_sensor_at_height(double flight_height)
 {
     std::vector<std::vector<double>> q_rotated = rotated_camera_fov(sensor_params, 0.0, sensor_params.pitch, 0.0);
-    ROS_INFO_STREAM("pitch: " << sensor_params.pitch);
+    ROS_DEBUG_STREAM("pitch: " << sensor_params.pitch);
     std::vector<double> node_pose = {0.0, 0.0, flight_height, 0.0};
-    ROS_INFO_STREAM("Finding width of sensor at height " << flight_height);
-    ROS_INFO_STREAM("max range: " << sensor_params.highest_max_range);
+    ROS_DEBUG_STREAM("Finding width of sensor at height " << flight_height);
+    ROS_DEBUG_STREAM("max range: " << sensor_params.highest_max_range);
     std::vector<std::vector<double>> projected_camera_bounds = project_camera_bounds_to_plane(node_pose, q_rotated, sensor_params.highest_max_range);
 
     for (size_t i = 0; i < projected_camera_bounds.size(); ++i)
     {
-        ROS_INFO_STREAM("Projected camera bounds::" << projected_camera_bounds[i][0] << "," << projected_camera_bounds[i][1]);
+        ROS_DEBUG_STREAM("Projected camera bounds::" << projected_camera_bounds[i][0] << "," << projected_camera_bounds[i][1]);
     }
 
     double shortest_edge_length;
@@ -143,7 +143,7 @@ double find_width_of_sensor_at_height(double flight_height)
             shortest_edge_length = edge_length_i;
         }
     }
-    ROS_INFO_STREAM("Shortest edge length: " << shortest_edge_length);
+    ROS_DEBUG_STREAM("Shortest edge length: " << shortest_edge_length);
     return shortest_edge_length;
 }
 
@@ -317,7 +317,7 @@ void compute_bayes_update_no_image(std::vector<double> node_pose, std::vector<st
             // check if cell lies completely inside camera footprint
             if (search_map.check_cell_inside_convex_poly(i, j, projected_camera_bounds))
             {
-                ROS_INFO_THROTTLE(10, "A cell was registered to be within the footprint");
+                ROS_DEBUG_THROTTLE(10, "A cell was registered to be within the footprint");
                 int x = i * search_map.map_resolution + search_map.x_start;
                 int y = j * search_map.map_resolution + search_map.y_start;
                 // find distance from node pos to centroid of camera footprint
@@ -338,7 +338,7 @@ void compute_bayes_update_no_image(std::vector<double> node_pose, std::vector<st
                                                          + (sensor_params.tnr(range, search_map.sensor_model_id.at(i).at(j))) * (1 - search_map.copy_map.at(i).at(j)));
                 }
                 double belief_diff = search_map.copy_map.at(i).at(j) - prior;
-                ROS_INFO_STREAM_THROTTLE(10, "Belief before: " << prior << " Belief after: " << search_map.copy_map.at(i).at(j));
+                // ROS_INFO_STREAM_THROTTLE(10, "Belief before: " << prior << " Belief after: " << search_map.copy_map.at(i).at(j));
                 if (belief_diff > 0)
                     total_reward += belief_diff * search_map.Rs;
                 else
@@ -639,7 +639,7 @@ int main(int argc, char **argv)
             }
             search_map.map = search_map.copy_map;
         }
-        else if (received_new_agent_odom || use_cam_states_not_agent_state) // will add received_new_agent_cam_state later
+        else if (received_new_agent_odom || use_cam_states_not_agent_state)
         {
             if (use_cam_states_not_agent_state && received_new_agent_cam_state){
                 ROS_WARN_THROTTLE(10, "Updating search map from cam state");
@@ -685,28 +685,28 @@ int main(int argc, char **argv)
                 // To debug why camera projections are different when run locally vs on hardware
                 // Also to debug why the map is not updating
                 ros::Time current_time = ros::Time::now();
-                if ((current_time - debug_time_projection).toSec() > 10)
-                {
-                    debug_time_projection = current_time;
-                    ROS_INFO("Roll: %f, Pitch: %f, Yaw: %f", roll, pitch, yaw);
-                    ROS_INFO("Sensor Param Pitch: %f, Combined Pitch: %f", search_map.sensor_params.pitch, combined_pitch);
+                // if ((current_time - debug_time_projection).toSec() > 10)
+                // {
+                //     debug_time_projection = current_time;
+                //     ROS_INFO("Roll: %f, Pitch: %f, Yaw: %f", roll, pitch, yaw);
+                //     ROS_INFO("Sensor Param Pitch: %f, Combined Pitch: %f", search_map.sensor_params.pitch, combined_pitch);
                     
-                    ROS_INFO("q_rotated: ");
-                    for (size_t i = 0; i < q_rotated.size(); i++)
-                    {
-                        ROS_INFO_STREAM("[" << q_rotated[i][0] << ", " << q_rotated[i][1] << ", " << q_rotated[i][2] << "]");
-                    }
-                    ROS_INFO("Node Pose: ");
-                    ROS_INFO_STREAM("[" << node_pose[0] << ", " << node_pose[1] << ", " << node_pose[2] << ", " << node_pose[3] << "]");
-                    ROS_INFO_STREAM("Max Range: " << sensor_params.highest_max_range);
-                    ROS_INFO_STREAM("Projected camera bounds: ");
-                    for (size_t i = 0; i < projected_camera_bounds.size(); i++)
-                    {
-                        ROS_INFO_STREAM("[" << projected_camera_bounds[i][0] << ", " << projected_camera_bounds[i][1] << ", " << projected_camera_bounds[i][2] << "]");
-                    }
-                    ROS_INFO_STREAM("Bounding Box: ");
-                    ROS_INFO_STREAM("[" << bbox[0] << ", " << bbox[1] << ", " << bbox[2] << ", " << bbox[3] << "]");
-                }
+                //     ROS_INFO("q_rotated: ");
+                //     for (size_t i = 0; i < q_rotated.size(); i++)
+                //     {
+                //         ROS_INFO_STREAM("[" << q_rotated[i][0] << ", " << q_rotated[i][1] << ", " << q_rotated[i][2] << "]");
+                //     }
+                //     ROS_INFO("Node Pose: ");
+                //     ROS_INFO_STREAM("[" << node_pose[0] << ", " << node_pose[1] << ", " << node_pose[2] << ", " << node_pose[3] << "]");
+                //     ROS_INFO_STREAM("Max Range: " << sensor_params.highest_max_range);
+                //     ROS_INFO_STREAM("Projected camera bounds: ");
+                //     for (size_t i = 0; i < projected_camera_bounds.size(); i++)
+                //     {
+                //         ROS_INFO_STREAM("[" << projected_camera_bounds[i][0] << ", " << projected_camera_bounds[i][1] << ", " << projected_camera_bounds[i][2] << "]");
+                //     }
+                //     ROS_INFO_STREAM("Bounding Box: ");
+                //     ROS_INFO_STREAM("[" << bbox[0] << ", " << bbox[1] << ", " << bbox[2] << ", " << bbox[3] << "]");
+                // }
 
                 // publish the frustum
                 if (visualize)
@@ -724,7 +724,7 @@ int main(int argc, char **argv)
                 }
             }
             else if (!use_cam_states_not_agent_state && received_new_agent_odom){
-                ROS_INFO_THROTTLE(10, "Updating search map from agent odom");
+                ROS_DEBUG_THROTTLE(10, "Updating search map from agent odom");
                 received_new_agent_odom = false;
                 double combined_pitch = pitch + search_map.sensor_params.pitch;
                 // std::cout << "Updating search map" << std::endl;
@@ -757,28 +757,28 @@ int main(int argc, char **argv)
                 // To debug why camera projections are different when run locally vs on hardware
                 // Also to debug why the map is not updating
                 ros::Time current_time = ros::Time::now();
-                if ((current_time - debug_time_projection).toSec() > 10)
-                {
-                    debug_time_projection = current_time;
-                    ROS_INFO("Roll: %f, Pitch: %f, Yaw: %f", roll, pitch, yaw);
-                    ROS_INFO("Sensor Param Pitch: %f, Combined Pitch: %f", search_map.sensor_params.pitch, combined_pitch);
+                // if ((current_time - debug_time_projection).toSec() > 10)
+                // {
+                //     debug_time_projection = current_time;
+                //     ROS_INFO("Roll: %f, Pitch: %f, Yaw: %f", roll, pitch, yaw);
+                //     ROS_INFO("Sensor Param Pitch: %f, Combined Pitch: %f", search_map.sensor_params.pitch, combined_pitch);
                     
-                    ROS_INFO("q_rotated: ");
-                    for (size_t i = 0; i < q_rotated.size(); i++)
-                    {
-                        ROS_INFO_STREAM("[" << q_rotated[i][0] << ", " << q_rotated[i][1] << ", " << q_rotated[i][2] << "]");
-                    }
-                    ROS_INFO("Node Pose: ");
-                    ROS_INFO_STREAM("[" << node_pose[0] << ", " << node_pose[1] << ", " << node_pose[2] << ", " << node_pose[3] << "]");
-                    ROS_INFO_STREAM("Max Range: " << sensor_params.highest_max_range);
-                    ROS_INFO_STREAM("Projected camera bounds: ");
-                    for (size_t i = 0; i < projected_camera_bounds.size(); i++)
-                    {
-                        ROS_INFO_STREAM("[" << projected_camera_bounds[i][0] << ", " << projected_camera_bounds[i][1] << ", " << projected_camera_bounds[i][2] << "]");
-                    }
-                    ROS_INFO_STREAM("Bounding Box: ");
-                    ROS_INFO_STREAM("[" << bbox[0] << ", " << bbox[1] << ", " << bbox[2] << ", " << bbox[3] << "]");
-                }
+                //     ROS_INFO("q_rotated: ");
+                //     for (size_t i = 0; i < q_rotated.size(); i++)
+                //     {
+                //         ROS_INFO_STREAM("[" << q_rotated[i][0] << ", " << q_rotated[i][1] << ", " << q_rotated[i][2] << "]");
+                //     }
+                //     ROS_INFO("Node Pose: ");
+                //     ROS_INFO_STREAM("[" << node_pose[0] << ", " << node_pose[1] << ", " << node_pose[2] << ", " << node_pose[3] << "]");
+                //     ROS_INFO_STREAM("Max Range: " << sensor_params.highest_max_range);
+                //     ROS_INFO_STREAM("Projected camera bounds: ");
+                //     for (size_t i = 0; i < projected_camera_bounds.size(); i++)
+                //     {
+                //         ROS_INFO_STREAM("[" << projected_camera_bounds[i][0] << ", " << projected_camera_bounds[i][1] << ", " << projected_camera_bounds[i][2] << "]");
+                //     }
+                //     ROS_INFO_STREAM("Bounding Box: ");
+                //     ROS_INFO_STREAM("[" << bbox[0] << ", " << bbox[1] << ", " << bbox[2] << ", " << bbox[3] << "]");
+                // }
 
                 // publish the frustum
                 if (visualize)
