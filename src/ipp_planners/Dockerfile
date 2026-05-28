@@ -19,6 +19,9 @@ RUN echo "Installing planner_ws core dependencies... \n" && \
         libgdal-dev \
         libusb-dev \
         python3-catkin-tools \
+        python-is-python3 \
+        python3-psutil \
+        python3-rosdep \
         python3-vcstool \
         ros-noetic-angles \
         ros-noetic-catkin \
@@ -37,6 +40,7 @@ RUN echo "Installing planner_ws core dependencies... \n" && \
         ros-noetic-tf-conversions \
         vim && \
     rm -rf /var/lib/apt/lists/*
+RUN rosdep init || true
 ENV PYTHONPATH="/workspace/src/ipp_simple_sim"
 
 # Inline entrypoint: sources ROS, optional headless display + VNC

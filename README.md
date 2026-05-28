@@ -97,6 +97,8 @@ docker compose -f src/ipp_planners/docker-compose.yml down
 docker compose -f src/ipp_planners/docker-compose.yml exec ros bash
 # Inside container:
 cd /workspace
+rosdep update
+rosdep install --from-paths src --ignore-src -r -y
 catkin config --extend /opt/ros/noetic
 catkin build --no-status --summarize
 source devel/setup.bash

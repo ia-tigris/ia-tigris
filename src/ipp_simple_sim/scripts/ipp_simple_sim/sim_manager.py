@@ -571,13 +571,43 @@ class SimManager:
             self.sim_env.global_waypoint_list[idx] = Plan()
 
     def sample_additional_true_targets_from_search_prior(self):
+        n_rand_targets = rospy.get_param("~n_rand_targets")
+        if n_rand_targets <= 0:
+            rospy.loginfo(
+                "Skipping search-prior target sampling because n_rand_targets=%d",
+                n_rand_targets,
+            )
+            return
+
         # don't want to bother to reconstruct the search map from plan request. instead, make a service call to the search belief and get the search map from there
         rospy.loginfo("IPP Simple Sim waiting for search map update service")
-        rospy.sleep(2)  # explicitly wait
         service_name = f"/{self.robot_names[0]}/realtime_search_map/search_map_update"
-        rospy.wait_for_service(service_name)
         search_map_update_srv = rospy.ServiceProxy(service_name, SearchMapUpdate)
-        search_map_params = search_map_update_srv()
+        search_map_params = None
+        for attempt in range(10):
+            try:
+                rospy.wait_for_service(service_name, timeout=1.0)
+                search_map_params = search_map_update_srv()
+                break
+            except (rospy.ROSException, rospy.ServiceException) as exc:
+                if attempt == 9:
+                    rospy.logwarn(
+                        "Skipping search-prior target sampling because %s was not ready: %s",
+                        service_name,
+                        exc,
+                    )
+                    return
+                rospy.logwarn(
+                    "Search map update service not ready yet for target sampling "
+                    "(attempt %d/10): %s",
+                    attempt + 1,
+                    exc,
+                )
+                rospy.sleep(1.0)
+
+        if search_map_params is None:
+            return
+
         # SearchMap.h stores the map as rows (first axis) as x, cols (second axis) as y
         n_rows = int(
             (search_map_params.x_end - search_map_params.x_start)
@@ -588,12 +618,30 @@ class SimManager:
             / search_map_params.map_resolution
         )
 
+        expected_size = n_rows * n_cols
+        if n_rows <= 0 or n_cols <= 0 or len(search_map_params.map_values) != expected_size:
+            rospy.logwarn(
+                "Skipping search-prior target sampling because the returned search map "
+                "shape is invalid: rows=%d cols=%d values=%d",
+                n_rows,
+                n_cols,
+                len(search_map_params.map_values),
+            )
+            return
+
         search_map = np.array(search_map_params.map_values).reshape(n_rows, n_cols)
+        search_map_sum = float(search_map.sum())
+        if search_map_sum <= 0.0:
+            rospy.logwarn(
+                "Skipping search-prior target sampling because the returned search map "
+                "has zero total probability"
+            )
+            return
 
         linear_idxs = np.random.choice(
             search_map.size,
-            size=rospy.get_param("~n_rand_targets"),
-            p=search_map.ravel() / float(search_map.sum()),
+            size=n_rand_targets,
+            p=search_map.ravel() / search_map_sum,
         )
         rows, cols = np.unravel_index(linear_idxs, search_map.shape)
 
