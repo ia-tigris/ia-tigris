@@ -153,7 +153,7 @@ In a second terminal:
 ```bash
 source devel/setup.bash
 rosrun planner_map_interfaces pub_plan_request_from_yaml.py \
-  $(rospack find planner_map_interfaces)/config/fixed-wing/plan_requests/aug_workshop_demos/search-track_scenario.yaml
+  $(rospack find planner_map_interfaces)/config/fixed-wing/plan_requests/plan_request_example.yaml
 ```
 
 ### Docker (Foxglove)
