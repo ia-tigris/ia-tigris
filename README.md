@@ -36,10 +36,10 @@ This repository is the catkin workspace root:
 Clone with submodules:
 
 ```bash
-git clone --recurse-submodules <repo-url>
+git clone --recurse-submodules git@github.com:ia-tigris/ia-tigris.git
 ```
 
-If already cloned, run:
+If already cloned, run the following in the repo root to initialize submodules:
 
 ```bash
 git submodule update --init --recursive
@@ -67,6 +67,26 @@ catkin build --no-status --summarize
 source devel/setup.bash
 ```
 
+### Run: Simple Sim Demo
+
+RViz is enabled by default in `main.launch`.
+
+```bash
+roslaunch ipp_planners main.launch \
+  config:=fixed-wing \
+  planner:=tigris \
+  sim:=simple
+```
+
+
+In a second terminal:
+
+```bash
+source devel/setup.bash
+rosrun planner_map_interfaces pub_plan_request_from_yaml.py \
+  $(rospack find planner_map_interfaces)/config/fixed-wing/plan_requests/plan_request_example.yaml
+```
+
 ## Docker Setup (macOS / Ubuntu 24.04 / Headless)
 
 For platforms without native ROS Noetic or when running headless, use Docker with Foxglove for visualization.
@@ -77,8 +97,8 @@ Install Foxglove first:
 - [Foxglove Web App](https://app.foxglove.dev/)
 
 **Start the container:**
+From the repo root, run:
 ```bash
-cd /home/moon/code/ia-tigris
 docker compose -f src/ipp_planners/docker-compose.yml up -d ros
 ```
 
@@ -93,18 +113,21 @@ docker compose -f src/ipp_planners/docker-compose.yml down
 ```
 
 **Build the workspace (first time only):**
+
+If the repo already contains host-generated `build/`, `devel/`, `logs/`, or `.catkin_tools/`, remove them before the first Docker build.”
+
 ```bash
 docker compose -f src/ipp_planners/docker-compose.yml exec ros bash
 # Inside container:
 cd /workspace
-rosdep update
-rosdep install --from-paths src --ignore-src -r -y
+source /opt/ros/noetic/setup.bash
 catkin config --extend /opt/ros/noetic
 catkin build --no-status --summarize
 source devel/setup.bash
 ```
 
-**Run the demo:**
+### Run: Simple Sim Demo
+
 ```bash
 # Inside the container (or in a new exec session):
 roslaunch ipp_planners main.launch \
@@ -133,37 +156,6 @@ docker compose -f src/ipp_planners/docker-compose.yml exec ros bash -c \
 
 The workspace is mounted as a volume (`../../:/workspace`), so build artifacts (`build/`, `devel/`, `logs/`) appear on the host.
 
-
-
-## Run: Simple Sim Demo
-
-### Ubuntu (RViz default)
-
-RViz is enabled by default in `main.launch`.
-
-```bash
-roslaunch ipp_planners main.launch \
-  config:=fixed-wing \
-  planner:=tigris \
-  sim:=simple
-```
-
-In a second terminal:
-
-```bash
-source devel/setup.bash
-rosrun planner_map_interfaces pub_plan_request_from_yaml.py \
-  $(rospack find planner_map_interfaces)/config/fixed-wing/plan_requests/plan_request_example.yaml
-```
-
-### Docker (Foxglove)
-
-See [Docker Setup](#docker-setup-macos--ubuntu-2404--headless) section above for the complete workflow.
-
-Key points:
-- Use `rviz:=false foxglove:=true` when launching
-- Connect to `ws://localhost:8765` in Foxglove
-- Foxglove bridge is already exposed via compose on port 8765
 
 ### macOS Optional: RViz via noVNC
 
@@ -196,11 +188,11 @@ Open:
 ## Metrics / Monte Carlo Sweeps
 
 ```bash
-docker compose -f src/ipp_planners/docker-compose.yml exec ros bash
 roslaunch metrics sim_mc_runs.launch \
   config:=fixed-wing \
   sim:=simple \
-  include_cpu_mem_monitor:=true
+  include_cpu_mem_monitor:=true \
+  rviz:=true
 ```
 
 ## Benchmarks & Testing
