@@ -58,7 +58,7 @@
 
     <!-- =========== START SIMULATOR LAUNCH ===========  -->
     <!-- ~~~ ARGUMENTS ~~~ -->
-    <!-- Options:  false, simple_ships, firevision -->
+    <!-- Options:  false, simple -->
     <arg name="sim" default="false"/>
 
     <!-- If true, sets use_sim_time=true so that nodes will use the /clock topic published by rosbags instead of system time. -->

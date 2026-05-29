@@ -78,6 +78,33 @@ roslaunch ipp_planners main.launch \
   sim:=simple
 ```
 
+<details>
+<summary>Configuration Options</summary>
+
+| Argument | Default | Description |
+| --- | --- | --- |
+| `config` | `fixed-wing` | Configuration subdirectory to load from `ipp_planners/config/` and `planner_map_interfaces/config/`. |
+| `robot_name` | `uav1` | Robot namespace used for planner, belief, and simulator topics. |
+| `rviz` | `true` | Launch RViz. |
+| `rviz_file` | `ia-tigris.rviz` | RViz config file from `src/ipp_planners/config/rviz_extra/`. |
+| `record_bag` | `false` | Launch rosbag recording helpers. |
+| `rosbridge` | `false` | Launch `rosbridge_websocket` for browser clients. |
+| `foxglove` | `false` | Launch Foxglove Bridge. |
+| `foxglove_port` | `8765` | Port used by Foxglove Bridge. |
+| `loglevel` | `info` | ROS console logging profile name. |
+| `log_plan_metrics` | `false` | Enable planner metric logging to CSV. |
+| `planner_metrics_csv_file` | `$(find ipp_planners)/plan_metrics.csv` | Output CSV for planner metrics. |
+| `final_path_csv_file` | `$(find ipp_planners)/final_path.csv` | Output CSV for final path logging. |
+| `include_cpu_mem_monitor` | `false` | Launch CPU and memory monitor node. |
+| `cpu_mem_csv_file` | `cpu_monitor.csv` | CPU monitor CSV filename passed to `cpu_monitor.launch`. |
+| `sim` | `false` | Simulator backend: `false`, `simple`, `isaac`. |
+| `use_bag_time` | `false` | Use `/clock` from a rosbag instead of wall-clock time. |
+| `perception` | `false` | Launch real perception instead of simulated perception. |
+| `planner` | `tigris` | Planner to run, for example `tigris`, `mcts`, or `false` to skip planner launch. |
+| `vis_while_planning` | `false` | Visualize partial plans while planning is running. |
+
+</details>
+
 
 In a second terminal:
 
@@ -138,6 +165,33 @@ roslaunch ipp_planners main.launch \
   foxglove:=true
 ```
 
+<details>
+<summary>Configuration Options</summary>
+
+| Argument | Default | Description |
+| --- | --- | --- |
+| `config` | `fixed-wing` | Configuration subdirectory to load from `ipp_planners/config/` and `planner_map_interfaces/config/`. |
+| `robot_name` | `uav1` | Robot namespace used for planner, belief, and simulator topics. |
+| `rviz` | `true` | Launch RViz. |
+| `rviz_file` | `ia-tigris.rviz` | RViz config file from `src/ipp_planners/config/rviz_extra/`. |
+| `record_bag` | `false` | Launch rosbag recording helpers. |
+| `rosbridge` | `false` | Launch `rosbridge_websocket` for browser clients. |
+| `foxglove` | `false` | Launch Foxglove Bridge. |
+| `foxglove_port` | `8765` | Port used by Foxglove Bridge. |
+| `loglevel` | `info` | ROS console logging profile name. |
+| `log_plan_metrics` | `false` | Enable planner metric logging to CSV. |
+| `planner_metrics_csv_file` | `$(find ipp_planners)/plan_metrics.csv` | Output CSV for planner metrics. |
+| `final_path_csv_file` | `$(find ipp_planners)/final_path.csv` | Output CSV for final path logging. |
+| `include_cpu_mem_monitor` | `false` | Launch CPU and memory monitor node. |
+| `cpu_mem_csv_file` | `cpu_monitor.csv` | CPU monitor CSV filename passed to `cpu_monitor.launch`. |
+| `sim` | `false` | Simulator backend: `false`, `simple`, `isaac`. |
+| `use_bag_time` | `false` | Use `/clock` from a rosbag instead of wall-clock time. |
+| `perception` | `false` | Launch real perception instead of simulated perception. |
+| `planner` | `tigris` | Planner to run, for example `tigris`, `mcts`, or `false` to skip planner launch. |
+| `vis_while_planning` | `false` | Visualize partial plans while planning is running. |
+
+</details>
+
 **Connect Foxglove to:** `ws://localhost:8765`
 
 In Foxglove:
@@ -181,6 +235,33 @@ roslaunch ipp_planners main.launch \
   sim:=simple
 ```
 
+<details>
+<summary>Configuration Options</summary>
+
+| Argument | Default | Description |
+| --- | --- | --- |
+| `config` | `fixed-wing` | Configuration subdirectory to load from `ipp_planners/config/` and `planner_map_interfaces/config/`. |
+| `robot_name` | `uav1` | Robot namespace used for planner, belief, and simulator topics. |
+| `rviz` | `true` | Launch RViz. |
+| `rviz_file` | `ia-tigris.rviz` | RViz config file from `src/ipp_planners/config/rviz_extra/`. |
+| `record_bag` | `false` | Launch rosbag recording helpers. |
+| `rosbridge` | `false` | Launch `rosbridge_websocket` for browser clients. |
+| `foxglove` | `false` | Launch Foxglove Bridge. |
+| `foxglove_port` | `8765` | Port used by Foxglove Bridge. |
+| `loglevel` | `info` | ROS console logging profile name. |
+| `log_plan_metrics` | `false` | Enable planner metric logging to CSV. |
+| `planner_metrics_csv_file` | `$(find ipp_planners)/plan_metrics.csv` | Output CSV for planner metrics. |
+| `final_path_csv_file` | `$(find ipp_planners)/final_path.csv` | Output CSV for final path logging. |
+| `include_cpu_mem_monitor` | `false` | Launch CPU and memory monitor node. |
+| `cpu_mem_csv_file` | `cpu_monitor.csv` | CPU monitor CSV filename passed to `cpu_monitor.launch`. |
+| `sim` | `false` | Simulator backend: `false`, `simple`, `isaac`. |
+| `use_bag_time` | `false` | Use `/clock` from a rosbag instead of wall-clock time. |
+| `perception` | `false` | Launch real perception instead of simulated perception. |
+| `planner` | `tigris` | Planner to run, for example `tigris`, `mcts`, or `false` to skip planner launch. |
+| `vis_while_planning` | `false` | Visualize partial plans while planning is running. |
+
+</details>
+
 Open:
 
 - `http://localhost:8080`
@@ -194,6 +275,31 @@ roslaunch metrics sim_mc_runs.launch \
   include_cpu_mem_monitor:=true \
   rviz:=true
 ```
+
+<details>
+<summary>Configuration Options</summary>
+
+| Argument | Default | Description |
+| --- | --- | --- |
+| `config` | `fixed-wing` | Configuration subdirectory to load from `ipp_planners/config/` and `planner_map_interfaces/config/`. |
+| `robot_name` | `uav1` | Robot name used by downstream metrics and optional recording helpers. |
+| `rviz` | `false` | Launch RViz for the metrics workflow. |
+| `rosbridge` | `false` | Reserved toggle for rosbridge-style clients in this launch flow. |
+| `record` | `false` | Launch the metrics recording helper from `metrics.launch`. |
+| `sim` | `false` | Simulator backend, typically `simple` for Monte Carlo runs. |
+| `mc_config` | `mc_test_random.yaml` | Monte Carlo configuration file from `src/ipp_metrics/config/`. |
+| `include_cpu_mem_monitor` | `false` | Launch CPU and memory monitor node. |
+| `cpu_mem_csv_file` | `cpu_monitor.csv` | CPU monitor CSV filename passed to `cpu_monitor.launch`. |
+| `foxglove` | `false` | Launch Foxglove Bridge. |
+| `foxglove_port` | `8765` | Port used by Foxglove Bridge. |
+| `loglevel` | `info` | ROS console logging profile name. |
+| `log_plan_metrics` | `true` | Enable planner metric logging during sweeps. |
+| `plan_metrics_csv_directory` | `$(find metrics)/sim_mc_runs/search_scenario_1/` | Output directory for metrics CSV files and saved configs. |
+| `vis_while_planning` | `false` | Visualize partial plans while planning is running. |
+| `rviz_file` | `metrics_sim_mc.rviz` | RViz config file from `src/ipp_planners/config/rviz_extra/`. |
+| `planner` | `tigris` | Planner to run during the sweep. |
+
+</details>
 
 ## Benchmarks & Testing
 
