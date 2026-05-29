@@ -189,7 +189,7 @@ namespace ipp
         {
             std::string planner_name;
             pnh.param<std::string>("planner", planner_name, "NONE");
-            if (planner_name == "tigris")
+            if (planner_name == "tigris" || planner_name == "ia-tigris")
             {
                 this->ipp_planner = std::make_unique<ipp::Tigris>(this->nh, this->pnh);
             }
@@ -227,7 +227,7 @@ namespace ipp
         {
             std::string planner_name;
             pnh.param<std::string>("planner", planner_name, "NONE");
-            if (planner_name == "tigris")
+            if (planner_name == "tigris" || planner_name == "ia-tigris")
             {
                 this->visualizer = std::make_unique<TigrisVisualizer>(this->nh, this->pnh);
             }

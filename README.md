@@ -74,7 +74,7 @@ RViz is enabled by default in `main.launch`.
 ```bash
 roslaunch ipp_planners main.launch \
   config:=fixed-wing \
-  planner:=tigris \
+  planner:=ia-tigris \
   sim:=simple
 ```
 
@@ -100,7 +100,7 @@ roslaunch ipp_planners main.launch \
 | `sim` | `false` | Simulator backend: `false`, `simple`, `isaac`. |
 | `use_bag_time` | `false` | Use `/clock` from a rosbag instead of wall-clock time. |
 | `perception` | `false` | Launch real perception instead of simulated perception. |
-| `planner` | `tigris` | Planner to run, for example `tigris`, `mcts`, or `false` to skip planner launch. |
+| `planner` | `ia-tigris` | Planner to run, for example `ia-tigris`, `mcts_search`, or `false` to skip planner launch. |
 | `vis_while_planning` | `false` | Visualize partial plans while planning is running. |
 
 </details>
@@ -159,7 +159,7 @@ source devel/setup.bash
 # Inside the container (or in a new exec session):
 roslaunch ipp_planners main.launch \
   config:=fixed-wing \
-  planner:=tigris \
+  planner:=ia-tigris \
   sim:=simple \
   rviz:=false \
   foxglove:=true
@@ -187,7 +187,7 @@ roslaunch ipp_planners main.launch \
 | `sim` | `false` | Simulator backend: `false`, `simple`, `isaac`. |
 | `use_bag_time` | `false` | Use `/clock` from a rosbag instead of wall-clock time. |
 | `perception` | `false` | Launch real perception instead of simulated perception. |
-| `planner` | `tigris` | Planner to run, for example `tigris`, `mcts`, or `false` to skip planner launch. |
+| `planner` | `ia-tigris` | Planner to run, for example `ia-tigris`, `mcts_search`, or `false` to skip planner launch. |
 | `vis_while_planning` | `false` | Visualize partial plans while planning is running. |
 
 </details>
@@ -231,7 +231,7 @@ Inside container:
 ```bash
 roslaunch ipp_planners main.launch \
   config:=fixed-wing \
-  planner:=tigris \
+  planner:=ia-tigris \
   sim:=simple
 ```
 
@@ -257,7 +257,7 @@ roslaunch ipp_planners main.launch \
 | `sim` | `false` | Simulator backend: `false`, `simple`, `isaac`. |
 | `use_bag_time` | `false` | Use `/clock` from a rosbag instead of wall-clock time. |
 | `perception` | `false` | Launch real perception instead of simulated perception. |
-| `planner` | `tigris` | Planner to run, for example `tigris`, `mcts`, or `false` to skip planner launch. |
+| `planner` | `ia-tigris` | Planner to run, for example `ia-tigris`, `mcts_search`, or `false` to skip planner launch. |
 | `vis_while_planning` | `false` | Visualize partial plans while planning is running. |
 
 </details>
@@ -297,7 +297,7 @@ roslaunch metrics sim_mc_runs.launch \
 | `plan_metrics_csv_directory` | `$(find metrics)/sim_mc_runs/search_scenario_1/` | Output directory for metrics CSV files and saved configs. |
 | `vis_while_planning` | `false` | Visualize partial plans while planning is running. |
 | `rviz_file` | `metrics_sim_mc.rviz` | RViz config file from `src/ipp_planners/config/rviz_extra/`. |
-| `planner` | `tigris` | Planner to run during the sweep. |
+| `planner` | `ia-tigris` | Planner to run during the sweep. |
 
 </details>
 

@@ -84,7 +84,7 @@ void PlannerNodeMC::run_mc()
         {
             ROS_WARN("Planning");
             // Update parameters from ros param server
-            if (planner_types[planner_type_index] == "tigris")
+            if (planner_types[planner_type_index] == "tigris" || planner_types[planner_type_index] == "ia-tigris")
             {
                 Tigris &tigris = dynamic_cast<Tigris &>(*this->ipp_planner);
                 tigris.extend_dist = get_param<double>(pnh, "extend_dist");
@@ -93,20 +93,20 @@ void PlannerNodeMC::run_mc()
 
                 if(this->horizon_length != 0.0)
                 {
-                    ROS_WARN_STREAM("Tigris extend_dist " << tigris.extend_dist << 
+                    ROS_WARN_STREAM("IA-Tigris extend_dist " << tigris.extend_dist << 
                                 ", extend_radius " << tigris.extend_radius << 
                                 ", prune_radius: " << tigris.prune_radius <<
                                 ", horizon_length: " << this->horizon_length);
                 }
                 else
                 {
-                    ROS_WARN_STREAM("Tigris extend_dist " << tigris.extend_dist << 
+                    ROS_WARN_STREAM("IA-Tigris extend_dist " << tigris.extend_dist << 
                                 ", extend_radius " << tigris.extend_radius << 
                                 ", prune_radius: " << tigris.prune_radius);
                 }
             }
             // Update parameters from ros param server
-            if (planner_types[planner_type_index] == "tigris")
+            if (planner_types[planner_type_index] == "tigris" || planner_types[planner_type_index] == "ia-tigris")
             {
                 Tigris &tigris = dynamic_cast<Tigris &>(*this->ipp_planner);
                 tigris.extend_dist = get_param<double>(pnh, "extend_dist");

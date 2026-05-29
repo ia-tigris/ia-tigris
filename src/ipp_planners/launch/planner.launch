@@ -7,7 +7,7 @@
     <arg name="robot_name" default="simulator"/>
 
     <!-- Planner -->
-    <arg name="planner" default="tigris"/>
+    <arg name="planner" default="ia-tigris"/>
 
     <!-- Learning -->
     <arg name="gen_train_data" default="false"/>

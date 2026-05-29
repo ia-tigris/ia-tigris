@@ -107,7 +107,7 @@
         <!-- =========== START PLANNER LAUNCH===========  -->
         <!-- ~~~ ARGUMENTS ~~~ -->
         <!-- Planner -->
-        <arg name="planner" default="tigris"/>
+        <arg name="planner" default="ia-tigris"/>
 
         <!-- Learning -->
         <arg name="gen_train_data" default="false"/>

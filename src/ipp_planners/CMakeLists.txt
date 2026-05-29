@@ -210,7 +210,6 @@ install(DIRECTORY config
 )
 
 install(FILES
-  config/rviz_extra/tigris_search.rviz
   config/rviz_extra/ia-tigris.rviz
 
   DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}/rviz
