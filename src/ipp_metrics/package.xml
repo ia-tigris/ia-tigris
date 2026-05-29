@@ -37,6 +37,9 @@
   <exec_depend>ipp_planners</exec_depend>
   <exec_depend>planner_map_interfaces</exec_depend>
   <exec_depend>ipp_simple_sim</exec_depend>
+  <exec_depend>python3-rospkg</exec_depend>
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
   <exec_depend>trochoids</exec_depend>
 
 

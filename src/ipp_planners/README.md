@@ -21,7 +21,7 @@ After the workspace is built and sourced (see top-level README), launch the plan
 ```bash
 roslaunch ipp_planners main.launch \
     config:=fixed-wing \
-    planner:=tigris \
+    planner:=ia-tigris \
     sim:=simple
 ```
 

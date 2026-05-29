@@ -1,7 +1,7 @@
 # Testing parameters for MC testing, quantitative results collection
 
 planner_types:
-- tigris
+- ia-tigris
 - rect_coverage
 - mcts_search
 - primtreebnb

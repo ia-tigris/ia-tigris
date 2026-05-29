@@ -66,9 +66,9 @@
 
     
     <!-- General planner parameters-->
-    <arg name="rviz_file" default="tigris_search.rviz" />
-    <!-- choose "tigris", "mcts" -->
-    <arg name="planner" default="tigris" />
+    <arg name="rviz_file" default="metrics_sim_mc.rviz" />
+    <!-- choose "ia-tigris", "mcts_search" -->
+    <arg name="planner" default="ia-tigris" />
 
 
     <!-- ===== INCLUDES ===== -->
@@ -92,7 +92,7 @@
             <rosparam file="$(find metrics)/config/$(arg mc_config)" />
             <!-- additional planner-specific configs -->
             <rosparam file="$(find ipp_planners)/config/$(arg config)/greedy.yaml" />
-            <rosparam file="$(find ipp_planners)/config/$(arg config)/tigris.yaml" />
+            <rosparam file="$(find ipp_planners)/config/$(arg config)/ia-tigris.yaml" />
             <rosparam subst_value="True" file="$(find ipp_planners)/config/$(arg config)/search_map.yaml" />
             <rosparam subst_value="True" file="$(find ipp_planners)/config/$(arg config)/primtree.yaml" />
             <rosparam subst_value="True" file="$(find ipp_planners)/config/$(arg config)/primtreebnb.yaml" />

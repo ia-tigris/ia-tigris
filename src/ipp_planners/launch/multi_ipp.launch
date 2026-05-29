@@ -2,7 +2,7 @@
     <arg name="sim" default="true"/> 
     <arg name="rviz" default="true"/>
     <arg name="config" default="fixed-wing"/>
-    <arg name="rviz_file" default="$(arg config).rviz"/>
+    <arg name="rviz_file" default="ia-tigris.rviz"/>
 
     <include file="$(find ipp_planners)/launch/main.launch">
         <arg name="robot_name" value="uav1"/>

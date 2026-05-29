@@ -8,7 +8,7 @@ plan_request_topic: "planner/plan_request"
 agent_odom_topic: "odom"
 
 map_resolution: 30.0
-map_resolution_num: 100 # used if proportional parameters is set in tigris.yaml
+map_resolution_num: 100 # used if proportional parameters is set in ia-tigris.yaml
 confidence_threshold: 0.5
 no_info_on_turns: true  # whether to give information reward on turns or not
 

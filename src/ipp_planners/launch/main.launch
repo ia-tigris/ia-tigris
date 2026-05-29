@@ -10,7 +10,7 @@
 
     <!-- Visualization and Exporting -->
     <arg name="rviz" default="true"/>
-    <arg name="rviz_file" default="$(arg config).rviz" />
+    <arg name="rviz_file" default="ia-tigris.rviz" />
     <arg name="record_bag" default="false"/>
     <arg name="rosbridge" default="false"/>
     <arg name="foxglove" default="false"/>
@@ -58,7 +58,7 @@
 
     <!-- =========== START SIMULATOR LAUNCH ===========  -->
     <!-- ~~~ ARGUMENTS ~~~ -->
-    <!-- Options:  false, simple_ships, firevision -->
+    <!-- Options:  false, simple -->
     <arg name="sim" default="false"/>
 
     <!-- If true, sets use_sim_time=true so that nodes will use the /clock topic published by rosbags instead of system time. -->
@@ -107,7 +107,7 @@
         <!-- =========== START PLANNER LAUNCH===========  -->
         <!-- ~~~ ARGUMENTS ~~~ -->
         <!-- Planner -->
-        <arg name="planner" default="tigris"/>
+        <arg name="planner" default="ia-tigris"/>
 
         <!-- Learning -->
         <arg name="gen_train_data" default="false"/>

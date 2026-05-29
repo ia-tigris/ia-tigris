@@ -36,6 +36,7 @@ RUN echo "Installing planner_ws core dependencies... \n" && \
         ros-noetic-octomap \
         ros-noetic-octomap-msgs \
         ros-noetic-pcl-ros \
+        ros-noetic-roslint \
         ros-noetic-tf \
         ros-noetic-tf-conversions \
         vim && \
