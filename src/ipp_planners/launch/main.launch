@@ -10,7 +10,7 @@
 
     <!-- Visualization and Exporting -->
     <arg name="rviz" default="true"/>
-    <arg name="rviz_file" default="$(arg config).rviz" />
+    <arg name="rviz_file" default="ia-tigris.rviz" />
     <arg name="record_bag" default="false"/>
     <arg name="rosbridge" default="false"/>
     <arg name="foxglove" default="false"/>
