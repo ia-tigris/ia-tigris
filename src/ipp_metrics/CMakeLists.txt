@@ -77,6 +77,7 @@ target_link_libraries(${PROJECT_NAME}_mc_node
 )
 
 catkin_install_python(PROGRAMS
+  scripts/kill_all_nodes.py
   scripts/record_search_metrics.py
   DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 )
