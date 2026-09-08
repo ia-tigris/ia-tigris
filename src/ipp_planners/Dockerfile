@@ -1,11 +1,9 @@
-
 # Lean base image for workspace builds and CI
 FROM ros:noetic-ros-base AS ipp_planner_core
 ARG WS=/workspace
 WORKDIR $WS
 ENV DEBIAN_FRONTEND=noninteractive
 RUN echo 'debconf debconf/frontend select Noninteractive' | debconf-set-selections
-
 # Install core workspace build dependencies.
 RUN echo "Installing planner_ws core dependencies... \n" && \
     apt-get update && \
@@ -43,7 +41,6 @@ RUN echo "Installing planner_ws core dependencies... \n" && \
     rm -rf /var/lib/apt/lists/*
 RUN rosdep init || true
 ENV PYTHONPATH="/workspace/src/ipp_simple_sim"
-
 # Inline entrypoint: sources ROS, optional headless display + VNC
 RUN cat <<'ENTRY' > /ros_entrypoint.sh
 #!/bin/bash
@@ -63,20 +60,26 @@ exec "$@"
 ENTRY
 RUN chmod +x /ros_entrypoint.sh
 ENTRYPOINT ["/ros_entrypoint.sh"]
-
 # Full interactive/local image used by docker compose.
 FROM ipp_planner_core AS ipp_planner
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
+        python3-pip \
         python3-tk \
         ros-noetic-foxglove-bridge \
         ros-noetic-gazebo-ros-pkgs \
+        ros-noetic-mavros \
+        ros-noetic-mavros-extras \
         ros-noetic-rosbridge-suite \
         ros-noetic-rviz \
         x11vnc \
         xvfb && \
     rm -rf /var/lib/apt/lists/*
-
+RUN curl -O https://raw.githubusercontent.com/mavlink/mavros/master/mavros/scripts/install_geographiclib_datasets.sh && \
+    chmod +x install_geographiclib_datasets.sh && \
+    ./install_geographiclib_datasets.sh && \
+    rm install_geographiclib_datasets.sh
+RUN pip3 install --no-cache-dir utm
 # ---- isolated test/benchmark stage (used by build_test_benchmark.sh) ----
 # Build context must be the workspace root so COPY src/ works.
 #   docker build --target test -f src/ipp_planners/Dockerfile .
