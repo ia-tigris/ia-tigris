@@ -11,9 +11,9 @@ from bs4 import BeautifulSoup
 def parse_folder(folder):
     names = folder.find_all("name")
 
-    origin_lat, origin_lon = find_placemark_lat_lon(names, "origin")
+    origin_lat, origin_lon, origin_alt = find_placemark_lat_lon(names, "origin")
 
-    start_lat, start_lon = find_placemark_lat_lon(names[1:], "start_pose")
+    start_lat, start_lon, start_alt = find_placemark_lat_lon(names[1:], "start_pose")
 
     origin_x, origin_y, _, _ = utm.from_latlon(origin_lat, origin_lon)
     start_x, start_y, _, _ = utm.from_latlon(start_lat, start_lon)
@@ -52,7 +52,7 @@ def parse_folder(folder):
             lon, lat, alt = lon_lat_alt_list[0].split(",")
             lon, lat, alt = float(lon), float(lat), float(alt)
             
-            x, y = approx_cartesian_offset_meters(start_lat, start_lon, lat, lon)
+            x, y = approx_cartesian_offset_meters(origin_lat, origin_lon, lat, lon)
             points_dict["points"].append({"x": float(x), "y":float(y), "z": 0})
             grid_prior_dict = {
                 "grid_prior":{
@@ -71,6 +71,11 @@ def parse_folder(folder):
                 "x": start_x_relative_to_origin, "y": start_y_relative_to_origin, "z": args.flight_height
             },
             "orientation": {"x": 0, "y": 0, "z": 1.0, "w": 0}
+        },
+        "local_origin": {
+            "latitude": origin_lat,
+            "longitude": origin_lon,
+            "altitude": origin_alt
         }
     }
     ret.update(search_bounds_dict)
@@ -130,7 +135,7 @@ def find_placemark_lat_lon(names, search_name):
     else:
         raise ValueError("Could not find %s lat lon" % search_name)
     
-    return latitude, longitude
+    return latitude, longitude, altitude
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
@@ -168,4 +173,3 @@ if __name__ == "__main__":
         with open(mission_name + ".yaml", 'w') as outfile:
             yaml.dump(plan_request_dict, outfile, default_flow_style=False)
         print("===============================\n")
-

@@ -9,16 +9,11 @@ services:
       - DISABLE_ROS1_EOL_WARNINGS=1
     volumes:
       - ../../:/workspace
-    networks:
-      - rosnet
+    network_mode: host
     privileged: true
     stdin_open: true
-    ports:
-      - "8765:8765"   # foxglove_bridge websocket
-      - "9090:9090"   # rosbridge websocket (if enabled in launch)
     tty: true
     command: bash
-
   # Optional browser-based RViz access: `docker compose --profile vnc up -d`
   novnc:
     image: theasp/novnc:latest
@@ -34,7 +29,6 @@ services:
       - ros
     networks:
       - rosnet
-
 networks:
   rosnet:
     driver: bridge

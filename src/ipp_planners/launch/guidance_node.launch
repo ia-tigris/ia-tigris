@@ -1,0 +1,15 @@
+<launch>
+    <!-- ===== ARGUMENTS ===== -->
+    <!-- Robot namespace, matches robot_name convention used elsewhere in this package -->
+    <arg name="robot_name" default="uav1"/>
+    <!-- Guidance node params (see guidance_node.py rospy.get_param calls) -->
+    <arg name="plan_topic" default="/$(arg robot_name)/global_path"/>
+    <arg name="waypoint_threshold" default="4.0"/>
+    <arg name="rate_hz" default="2.0"/>
+    <!-- ===== NODE ===== -->
+    <node pkg="ipp_planners" type="guidance_node.py" name="guidance_node" output="screen" respawn="false">
+        <param name="plan_topic" value="$(arg plan_topic)"/>
+        <param name="waypoint_threshold" value="$(arg waypoint_threshold)"/>
+        <param name="rate_hz" value="$(arg rate_hz)"/>
+    </node>
+</launch>

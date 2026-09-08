@@ -157,6 +157,7 @@ target_link_libraries(${PROJECT_NAME}_search_map
 # # in contrast to setup.py, you can choose the destination
 catkin_install_python(PROGRAMS
   scripts/planner_simple_waypoint_manager.py
+  scripts/guidance_node.py
   DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 )
 
